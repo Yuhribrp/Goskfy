@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:latest
+    restart: unless-stopped
+    ports:
+      - ${GOSKY_DATABASE_PORT:-5432}:5432 
+    environment:
+      POSTGRES_DB: ${GOSKY_DATABASE_NAME}
+      POSTGRES_USER: ${GOSKY_DATABASE_USER}
+      POSTGRES_PASSWORD: ${GOSKY_DATABASE_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql/data
+
+volumes:
+  db:
+    driver: local
